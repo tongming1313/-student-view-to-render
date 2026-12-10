@@ -1,0 +1,5 @@
+interface:
+  display_name: "Rhino Visualize & Verify"
+  short_description: "Verified renders, watercolor, and line-and-wash views"
+  brand_color: "#2F6F5E"
+  default_prompt: "Use $rhino-visualize-verify to verify the supplied base view, then produce one photoreal study, atmospheric-watercolor Plan/Elevation/Section/AXO, or architectural-linewatercolor view without changing geometry, annotations, or camera. If the user requests only a style, ask which view to create."

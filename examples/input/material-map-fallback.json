@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "preserve_existing": false,
+  "fallback_material": "MAT_Fallback",
+  "materials": {
+    "MAT_Fallback": {
+      "base_color": "#D8D4CE",
+      "roughness": 0.7,
+      "metallic": 0.0,
+      "create_if_missing": true
+    }
+  },
+  "assignments": [
+    {
+      "material": "MAT_Fallback",
+      "blender_objects": [
+        "Existing building - left"
+      ]
+    }
+  ]
+}

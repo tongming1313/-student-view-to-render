@@ -1,0 +1,254 @@
+{
+  "reader": "rhino3dm",
+  "reader_version": "8.35.0",
+  "input": "C:\\Users\\Lenovo\\Desktop\\学号_空间出图练习\\input\\未命名.3dm",
+  "sha256": "8628eef64d0d28dfddbfdbaa99b293202005413ab37ad586fe4976d6c6982e57",
+  "units": "UnitSystem.Inches",
+  "tolerance": 0.01,
+  "created": "2026-12-09 09:17:45",
+  "last_edited": "2026-12-09 13:50:10",
+  "views": [
+    {
+      "name": "Perspective",
+      "camera_location": [
+        -19.564309,
+        217.774489,
+        66.294581
+      ],
+      "camera_target": [
+        28.826785,
+        44.448566,
+        9.899674
+      ],
+      "camera_up": [
+        0.080415,
+        -0.288029,
+        0.954239
+      ],
+      "lens_35mm": 50.000000000000924,
+      "perspective": true,
+      "parallel": false,
+      "target_distance": 188.58408963062206
+    },
+    {
+      "name": "Top",
+      "camera_location": [
+        27.393411,
+        17.068643,
+        35.132823
+      ],
+      "camera_target": [
+        27.393411,
+        17.068643,
+        0.0
+      ],
+      "camera_up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lens_35mm": 0.0009417855435193904,
+      "perspective": false,
+      "parallel": true,
+      "target_distance": 35.13282261543018
+    },
+    {
+      "name": "Back",
+      "camera_location": [
+        37.530583,
+        76.357687,
+        7.239238
+      ],
+      "camera_target": [
+        37.530583,
+        0.0,
+        7.239238
+      ],
+      "camera_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lens_35mm": 0.0011626245923753657,
+      "perspective": false,
+      "parallel": true,
+      "target_distance": 76.35768746665462
+    },
+    {
+      "name": "Right",
+      "camera_location": [
+        96.706288,
+        45.550903,
+        -0.642137
+      ],
+      "camera_target": [
+        0.0,
+        45.550903,
+        -0.642137
+      ],
+      "camera_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lens_35mm": 0.7284232434047854,
+      "perspective": false,
+      "parallel": true,
+      "target_distance": 96.70628785505798
+    }
+  ],
+  "named_views": [],
+  "object_count": 64,
+  "object_types": {
+    "Brep": 56,
+    "LineCurve": 3,
+    "TextDot": 5
+  },
+  "material_count": 0,
+  "materials": [],
+  "material_sources": {
+    "ObjectMaterialSource.MaterialFromLayer": 64
+  },
+  "material_indexes": {
+    "-1": 64
+  },
+  "layers": [
+    {
+      "index": 0,
+      "name": "默认",
+      "visible": true,
+      "object_types": {},
+      "material_indexes": {}
+    },
+    {
+      "index": 1,
+      "name": "图层01",
+      "visible": true,
+      "object_types": {},
+      "material_indexes": {}
+    },
+    {
+      "index": 2,
+      "name": "图层02",
+      "visible": true,
+      "object_types": {},
+      "material_indexes": {}
+    },
+    {
+      "index": 3,
+      "name": "图层03",
+      "visible": true,
+      "object_types": {},
+      "material_indexes": {}
+    },
+    {
+      "index": 4,
+      "name": "图层04",
+      "visible": true,
+      "object_types": {},
+      "material_indexes": {}
+    },
+    {
+      "index": 5,
+      "name": "图层05",
+      "visible": true,
+      "object_types": {},
+      "material_indexes": {}
+    },
+    {
+      "index": 6,
+      "name": "01_Existing Buildings",
+      "visible": true,
+      "object_types": {
+        "Brep": 2
+      },
+      "material_indexes": {}
+    },
+    {
+      "index": 7,
+      "name": "02_Grand Stair",
+      "visible": true,
+      "object_types": {
+        "Brep": 22
+      },
+      "material_indexes": {}
+    },
+    {
+      "index": 8,
+      "name": "03_Canopy",
+      "visible": true,
+      "object_types": {
+        "Brep": 12
+      },
+      "material_indexes": {}
+    },
+    {
+      "index": 9,
+      "name": "04_B1 Courtyard",
+      "visible": true,
+      "object_types": {
+        "Brep": 3
+      },
+      "material_indexes": {}
+    },
+    {
+      "index": 10,
+      "name": "05_Lawn",
+      "visible": true,
+      "object_types": {
+        "Brep": 1
+      },
+      "material_indexes": {}
+    },
+    {
+      "index": 11,
+      "name": "06_Water",
+      "visible": true,
+      "object_types": {
+        "Brep": 1
+      },
+      "material_indexes": {}
+    },
+    {
+      "index": 12,
+      "name": "07_Stage",
+      "visible": true,
+      "object_types": {
+        "Brep": 2
+      },
+      "material_indexes": {}
+    },
+    {
+      "index": 13,
+      "name": "08_L1 Loggia",
+      "visible": true,
+      "object_types": {
+        "Brep": 12
+      },
+      "material_indexes": {}
+    },
+    {
+      "index": 14,
+      "name": "09_Annotations",
+      "visible": true,
+      "object_types": {
+        "Brep": 1,
+        "LineCurve": 3,
+        "TextDot": 5
+      },
+      "material_indexes": {}
+    }
+  ],
+  "bounds": {
+    "min": [
+      -24.0,
+      -10.0,
+      -16.972003221948594
+    ],
+    "max": [
+      89.0,
+      72.24000000000001,
+      33.2
+    ]
+  }
+}

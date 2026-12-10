@@ -1,0 +1,25 @@
+# Private models and backups
+*.3dm
+*.3dmbak
+
+# Blender working files and renders outside the curated examples
+*.blend1
+*.blend2
+
+# Generated Python and Blender dependency caches
+__pycache__/
+*.py[cod]
+.cache/
+.local/
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

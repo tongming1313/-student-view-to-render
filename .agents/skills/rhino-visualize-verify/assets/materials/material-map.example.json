@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "preserve_existing": true,
+  "fallback_material": null,
+  "materials": {
+    "MAT_Concrete": {
+      "base_color": "#D8D4CE",
+      "roughness": 0.7,
+      "metallic": 0.0,
+      "specular": 0.4
+    },
+    "MAT_Plaster": {
+      "base_color": "#E8E6E1",
+      "roughness": 0.75,
+      "metallic": 0.0
+    },
+    "MAT_Glass": {
+      "base_color": "#C8D2D6",
+      "roughness": 0.04,
+      "metallic": 0.0,
+      "transmission": 0.95,
+      "ior": 1.52
+    },
+    "MAT_Wood": {
+      "base_color": "#C4A882",
+      "roughness": 0.48,
+      "metallic": 0.0
+    },
+    "MAT_Decking": {
+      "base_color": "#B8956A",
+      "roughness": 0.55,
+      "metallic": 0.0
+    },
+    "MAT_Metal": {
+      "base_color": "#C0C4C8",
+      "roughness": 0.3,
+      "metallic": 1.0
+    },
+    "MAT_Steel": {
+      "base_color": "#2A2C2E",
+      "roughness": 0.42,
+      "metallic": 0.9
+    },
+    "MAT_Corten": {
+      "base_color": "#8B4A2B",
+      "roughness": 0.72,
+      "metallic": 0.25
+    },
+    "MAT_Paving": {
+      "base_color": "#D5D0C8",
+      "roughness": 0.72,
+      "metallic": 0.0
+    },
+    "MAT_Stone": {
+      "base_color": "#C4BEB4",
+      "roughness": 0.8,
+      "metallic": 0.0
+    },
+    "MAT_Water": {
+      "base_color": "#7BA8A0",
+      "roughness": 0.05,
+      "metallic": 0.0,
+      "transmission": 0.75,
+      "ior": 1.33
+    },
+    "MAT_Vegetation": {
+      "base_color": "#7A8F70",
+      "roughness": 0.7,
+      "metallic": 0.0
+    },
+    "MAT_Soil": {
+      "base_color": "#C4A886",
+      "roughness": 0.85,
+      "metallic": 0.0
+    },
+    "MAT_Fallback": {
+      "base_color": "#D8D4CE",
+      "roughness": 0.72,
+      "metallic": 0.0
+    }
+  },
+  "assignments": [
+    {
+      "material": "MAT_Stone",
+      "rhino_ids": [],
+      "blender_objects": []
+    }
+  ]
+}

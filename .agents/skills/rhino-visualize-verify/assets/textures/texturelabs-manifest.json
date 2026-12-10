@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "source": "TextureLabs",
+  "source_home": "https://texturelabs.org/",
+  "terms": "https://texturelabs.org/terms/",
+  "license_summary": "TextureLabs resources may be used in finished personal or commercial work. The terms prohibit redistributing, sub-licensing, sharing, or bundling the original resources in a texture/material pack or design-software tool.",
+  "storage_policy": "Original images are stored in the project-local texture library, not inside this distributable Skill.",
+  "assets": [
+    {
+      "key": "building_stone",
+      "file": "building-stone.jpg",
+      "source_page": "https://texturelabs.org/textures/stone_133/",
+      "title": "Distressed travertine slab",
+      "width": 1920,
+      "height": 1282,
+      "sha256": "1aae8dfb752f4879e87d079764859d969db0f44ed4195f921b0fcebcac267f4c",
+      "tint": [1.0, 0.9, 0.8],
+      "tint_strength": 0.3
+    },
+    {
+      "key": "building_concrete_alt",
+      "file": "building-concrete-alt.jpg",
+      "source_page": "https://texturelabs.org/textures/stone_170/",
+      "title": "Light weathered concrete",
+      "width": 1920,
+      "height": 1281,
+      "sha256": "28b54658207e6a1737a83b7c8aa30ddfae20fc491d0176a848e3217d68fe0243",
+      "tint": [1.0, 0.9, 0.8],
+      "tint_strength": 0.2
+    },
+    {
+      "key": "road_asphalt",
+      "file": "road-asphalt.jpg",
+      "source_page": "https://texturelabs.org/textures/concrete_137/",
+      "title": "Black asphalt",
+      "width": 1920,
+      "height": 1281,
+      "sha256": "6fbb6be376e5e47b2954f60298c0dbfc44b551b8d686b57fc0e2827da2e7038a",
+      "tint": [0.72, 0.78, 0.9],
+      "tint_strength": 0.2
+    },
+    {
+      "key": "vegetation_moss",
+      "file": "vegetation-moss.jpg",
+      "source_page": "https://texturelabs.org/textures/soil_144/",
+      "title": "Moss and lichens",
+      "width": 1920,
+      "height": 1281,
+      "sha256": "536e6a806218092495d7089233c5c82479e1cd06e434645dd7b60856384b603e",
+      "tint": [0.38, 0.78, 0.3],
+      "tint_strength": 0.55
+    }
+  ],
+  "rejected_source": {
+    "source": "Lost and Taken",
+    "reason": "The live site currently serves placeholder content. A media search found an old 'Hard grass' record, but its asset URL returned HTTP 404 and the current terms do not grant a clear reusable asset license."
+  }
+}

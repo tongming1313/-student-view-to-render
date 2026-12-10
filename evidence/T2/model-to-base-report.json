@@ -1,0 +1,706 @@
+{
+  "source": "C:\\Users\\Lenovo\\Desktop\\学号_空间出图练习\\input\\未命名.3dm",
+  "source_sha256": "8628eef64d0d28dfddbfdbaa99b293202005413ab37ad586fe4976d6c6982e57",
+  "base_list": null,
+  "base_list_entry": null,
+  "base_image": null,
+  "camera": "Perspective",
+  "view_type": "perspective",
+  "projection_confirmation": {
+    "section_confirmed": false,
+    "axo_confirmed": false
+  },
+  "mode": "scene",
+  "material_map": "C:\\Users\\Lenovo\\Documents\\Codex\\2026-12-09\\github-submission-rhino-visualize-verify\\outputs\\rhino-visualize-verify\\examples\\input\\material-map-fallback.json",
+  "material_map_sha256": "43c1ce7bcdc73de2fa8fe5e13a9b00f37759636f10b6c2a24a2b90e3663b8912",
+  "lighting_preset": "1400-soft-cloud",
+  "engine": null,
+  "resolution": [
+    2048,
+    1536
+  ],
+  "output": "C:\\Users\\Lenovo\\Documents\\Codex\\2026-12-09\\github-submission-rhino-visualize-verify\\outputs\\rhino-visualize-verify\\examples\\output\\run-02.png",
+  "report_dir": "C:\\Users\\Lenovo\\Documents\\Codex\\2026-12-09\\github-submission-rhino-visualize-verify\\outputs\\rhino-visualize-verify\\evidence\\T2",
+  "rhino_report": "C:\\Users\\Lenovo\\Documents\\Codex\\2026-12-09\\github-submission-rhino-visualize-verify\\outputs\\rhino-visualize-verify\\evidence\\T2\\rhino-report.json",
+  "source_unchanged": true,
+  "source_sha256_after": "8628eef64d0d28dfddbfdbaa99b293202005413ab37ad586fe4976d6c6982e57",
+  "blender": "D:\\steam\\steamapps\\common\\Blender\\blender.exe",
+  "blender_report": "C:\\Users\\Lenovo\\Documents\\Codex\\2026-12-09\\github-submission-rhino-visualize-verify\\outputs\\rhino-visualize-verify\\evidence\\T2\\blender-report.json",
+  "staged_blend": "C:\\Users\\Lenovo\\Documents\\Codex\\2026-12-09\\github-submission-rhino-visualize-verify\\outputs\\rhino-visualize-verify\\evidence\\T2\\未命名-Perspective-scene.blend",
+  "output_size": [
+    2048,
+    1536
+  ],
+  "render_executed": true,
+  "blender_scene": {
+    "file": "",
+    "blender": "5.3.1",
+    "mode": "scene",
+    "engine": "BLENDER_EEVEE",
+    "object_count": 79,
+    "object_types": {
+      "LIGHT": 1,
+      "CAMERA": 4,
+      "EMPTY": 15,
+      "MESH": 56,
+      "CURVE": 3
+    },
+    "mesh_count": 56,
+    "curve_count": 3,
+    "mesh_objects": [
+      {
+        "name": "Existing building - left",
+        "rhid": "0db0a38d-0fcf-4cf0-858c-1bc745b7e24a",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Existing building - right",
+        "rhid": "4ee58cf0-217a-414a-99cb-0b70812f7eb0",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "L3 arrival landing",
+        "rhid": "9f5d6683-096b-466e-a6db-e60895ac5f60",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Continuous grand stair - 68 risers",
+        "rhid": "e605a2d6-2919-4afb-bc52-680cd499759b",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 828,
+        "polygons": 410
+      },
+      {
+        "name": "Grand stair handrail",
+        "rhid": "4948a14e-dfcb-4503-872c-a6ac8409ca7c",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 40
+      },
+      {
+        "name": "Grand stair railing post",
+        "rhid": "7548588e-6518-48eb-a0d9-4cd3960e9382",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 43
+      },
+      {
+        "name": "Grand stair railing post.001",
+        "rhid": "1f6a10f7-e88b-4aba-bfbc-712077fff74b",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 44
+      },
+      {
+        "name": "Grand stair railing post.002",
+        "rhid": "7f03fcf7-66ab-441c-9c8a-ec6b49332c7f",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 44
+      },
+      {
+        "name": "Grand stair railing post.003",
+        "rhid": "8aa2582d-355b-490c-a80c-7572380df942",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 34
+      },
+      {
+        "name": "Grand stair railing post.004",
+        "rhid": "2f9cf18d-0bf5-4bb0-b31e-28804bf6a252",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 34
+      },
+      {
+        "name": "Grand stair railing post.005",
+        "rhid": "98300f47-9226-4179-8697-2922e5b0fa34",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 34
+      },
+      {
+        "name": "Grand stair railing post.006",
+        "rhid": "5963714b-1a1c-4856-aacd-8cebd0be514d",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 42
+      },
+      {
+        "name": "Grand stair railing post.007",
+        "rhid": "c48d8c16-273c-46a2-8bf8-e1927b7755d8",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 42
+      },
+      {
+        "name": "Grand stair railing post.008",
+        "rhid": "63d86b7e-99fe-47e6-a614-823a0989e4de",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 42
+      },
+      {
+        "name": "Grand stair handrail.001",
+        "rhid": "59fe558f-e528-47a0-9662-cc405a06186c",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 42
+      },
+      {
+        "name": "Grand stair railing post.009",
+        "rhid": "41bb4779-fd13-41b3-bbd6-b9708bf7bdad",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 38
+      },
+      {
+        "name": "Grand stair railing post.010",
+        "rhid": "fbaa6ec0-0caf-4d35-979f-d0d8193a5176",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 38
+      },
+      {
+        "name": "Grand stair railing post.011",
+        "rhid": "f6b31302-ac69-4ab2-b92a-8f1246b7aff0",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 38
+      },
+      {
+        "name": "Grand stair railing post.012",
+        "rhid": "58539587-b422-448d-85ec-d86d63fd72fd",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 38
+      },
+      {
+        "name": "Grand stair railing post.013",
+        "rhid": "758f973b-8d0d-4ab6-b81d-b7e8a2dd95e8",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 38
+      },
+      {
+        "name": "Grand stair railing post.014",
+        "rhid": "93f081a0-cc8a-4933-acb0-7b4848e9719b",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 38
+      },
+      {
+        "name": "Grand stair railing post.015",
+        "rhid": "ef7d9497-4e82-49e8-b8d9-a598cb10605b",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 42
+      },
+      {
+        "name": "Grand stair railing post.016",
+        "rhid": "730f4ad7-028d-4663-8b4d-c8cec7cb4b60",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 42
+      },
+      {
+        "name": "Grand stair railing post.017",
+        "rhid": "edec9768-6320-4044-9f94-f313fa522bac",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 66,
+        "polygons": 42
+      },
+      {
+        "name": "B1 courtyard base",
+        "rhid": "57163669-1412-4bd5-810e-a8dffcce3296",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "B1 lawn",
+        "rhid": "23eb8deb-c355-4baf-ae84-da1a1e33e26f",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Shallow reflecting water",
+        "rhid": "4100a4b8-7628-4316-a4e5-5b8d3d52a19d",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Water edge - north",
+        "rhid": "9b3d5ac7-081e-40d4-9473-4f3c0224246b",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Water edge - south",
+        "rhid": "11587a67-353f-41d0-8236-0507276f4f77",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Small performance stage",
+        "rhid": "989fcdd3-ada8-41e8-b102-ea142221c74d",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Stage front step",
+        "rhid": "df768e1b-6ad4-4541-ab7d-5405b7ba13bf",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "L1 loggia - side deck",
+        "rhid": "061334b2-a0c6-4402-ad08-0c881378caaa",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "L1 loggia - end gallery",
+        "rhid": "87e21253-09c7-4e80-939e-c379fdddef35",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "L1 loggia column",
+        "rhid": "5e044f39-3cb7-48df-a87b-58cd69f4d59e",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 130,
+        "polygons": 90
+      },
+      {
+        "name": "L1 loggia column.001",
+        "rhid": "cfb24828-781b-4c16-82cd-01783cae9394",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 130,
+        "polygons": 90
+      },
+      {
+        "name": "L1 loggia column.002",
+        "rhid": "97f6d035-c755-476b-bb48-3cd2fb06092e",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 130,
+        "polygons": 86
+      },
+      {
+        "name": "L1 loggia column.003",
+        "rhid": "ea145afb-2e9e-42ee-81bc-4b59f6be0413",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 130,
+        "polygons": 90
+      },
+      {
+        "name": "L1 loggia column.004",
+        "rhid": "1e8dd813-7cd3-42bc-ad11-ce08558e3fbb",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 130,
+        "polygons": 90
+      },
+      {
+        "name": "L1 loggia column.005",
+        "rhid": "fc6c872a-78d0-4f23-adf4-4d5b0acd791f",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 130,
+        "polygons": 86
+      },
+      {
+        "name": "L1 loggia railing bay",
+        "rhid": "a16203e7-054d-4229-9200-1d876bc01e61",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "L1 loggia railing bay.001",
+        "rhid": "ca03f7eb-1dbe-4044-bcc2-205b9dec4940",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "L1 loggia railing bay.002",
+        "rhid": "f4c3fdad-12bf-4e8f-b8d0-fecd668a39ed",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "L1 loggia railing bay.003",
+        "rhid": "73e98f02-9d9a-448e-bbee-3139681191db",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Canopy - left panel",
+        "rhid": "c9a3b409-133c-4b2e-bf1b-3b0e4657045e",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Canopy - right panel",
+        "rhid": "3a164145-c3a3-42e6-ae3c-2a4174fa8aee",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Canopy - front panel",
+        "rhid": "a339a2a3-a26c-4be9-89dc-71f23840dcb7",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Canopy - rear panel",
+        "rhid": "18f0acc6-1b70-43b3-bd91-8caca6c1f514",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Canopy skylight frame",
+        "rhid": "9a5debc5-09c6-417a-b673-98b151ec6aab",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Canopy skylight frame.001",
+        "rhid": "614fc39c-74fd-436e-8617-6a3363fe7ac5",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Canopy skylight frame.002",
+        "rhid": "1485ee86-4ed2-4a03-b72a-bb36f455d089",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Canopy skylight frame.003",
+        "rhid": "1bfa5641-75e6-46a8-ad87-0cd69cafa800",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 24,
+        "polygons": 6
+      },
+      {
+        "name": "Canopy support",
+        "rhid": "c0932e70-f883-4d99-9c31-86cec1178856",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 130,
+        "polygons": 86
+      },
+      {
+        "name": "Canopy support.001",
+        "rhid": "bd417694-ade9-4425-a49b-fbee8b073dd3",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 130,
+        "polygons": 90
+      },
+      {
+        "name": "Canopy support.002",
+        "rhid": "1f207cf0-cd7d-4825-a618-573fe0c890de",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 130,
+        "polygons": 90
+      },
+      {
+        "name": "Canopy support.003",
+        "rhid": "ad1cfe81-4f76-444a-afc0-d80f4d5e87ff",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 130,
+        "polygons": 86
+      },
+      {
+        "name": "December 09:00 sun",
+        "rhid": "07347f07-ca7b-45fd-b700-fad958a6d0b8",
+        "materials": [
+          "MAT_Fallback"
+        ],
+        "vertices": 8383,
+        "polygons": 8192
+      }
+    ],
+    "materials": [
+      {
+        "name": "MAT_Fallback",
+        "users": 59,
+        "node_types": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ]
+      },
+      {
+        "name": "Rhino Default Material",
+        "users": 0,
+        "node_types": [
+          "BSDF_DIFFUSE",
+          "OUTPUT_MATERIAL"
+        ]
+      },
+      {
+        "name": "Rhino Default Text",
+        "users": 0,
+        "node_types": [
+          "BSDF_DIFFUSE",
+          "OUTPUT_MATERIAL"
+        ]
+      }
+    ],
+    "images": [],
+    "cameras": [
+      {
+        "name": "RhinoView_Perspective",
+        "location": [
+          -0.496933,
+          5.531472,
+          1.683882
+        ],
+        "rotation_euler": [
+          1.267106,
+          0.0,
+          -2.869334
+        ],
+        "lens_mm": 50.0,
+        "type": "PERSP",
+        "ortho_scale": 6.0
+      },
+      {
+        "name": "RhinoView_Top",
+        "location": [
+          0.695793,
+          0.433544,
+          0.892374
+        ],
+        "rotation_euler": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "lens_mm": 50.0,
+        "type": "ORTHO",
+        "ortho_scale": 5.658638
+      },
+      {
+        "name": "RhinoView_Back",
+        "location": [
+          0.953277,
+          1.939485,
+          0.183877
+        ],
+        "rotation_euler": [
+          1.570796,
+          -0.0,
+          3.141593
+        ],
+        "lens_mm": 50.0,
+        "type": "ORTHO",
+        "ortho_scale": 4.622274
+      },
+      {
+        "name": "RhinoView_Right",
+        "location": [
+          2.45634,
+          1.156993,
+          -0.01631
+        ],
+        "rotation_euler": [
+          1.570796,
+          -0.0,
+          1.570796
+        ],
+        "lens_mm": 50.0,
+        "type": "ORTHO",
+        "ortho_scale": 3.029764
+      }
+    ],
+    "active_camera": "RhinoView_Perspective",
+    "lighting": {
+      "preset": "1400-soft-cloud",
+      "world_color": "#D1DCE8",
+      "world_strength": 0.65,
+      "sun_strength": 2.5,
+      "sun_elevation_deg": 58.0,
+      "sun_azimuth_deg": -35.0,
+      "exposure": 0.0,
+      "white_balance_temperature": 6500.0,
+      "white_balance_tint": 10.0,
+      "samples_requested": 64,
+      "samples_applied": 64,
+      "denoise": true,
+      "helper_sun": "VisualizeVerify_Sun"
+    },
+    "units": {
+      "system": "METRIC",
+      "scale_length": 1.0,
+      "length_unit": "METERS"
+    },
+    "resolution": [
+      2048,
+      1536,
+      100
+    ],
+    "film_transparent": false,
+    "color_management": {
+      "view_transform": "AgX",
+      "look": "None",
+      "exposure": 0.0,
+      "use_white_balance": true,
+      "white_balance_temperature": 6500.0,
+      "white_balance_tint": 10.0
+    },
+    "input": "C:\\Users\\Lenovo\\Desktop\\学号_空间出图练习\\input\\未命名.3dm",
+    "staged_blend": "C:\\Users\\Lenovo\\Documents\\Codex\\2026-12-09\\github-submission-rhino-visualize-verify\\outputs\\rhino-visualize-verify\\evidence\\T2\\未命名-Perspective-scene.blend",
+    "render_out": "C:\\Users\\Lenovo\\Documents\\Codex\\2026-12-09\\github-submission-rhino-visualize-verify\\outputs\\rhino-visualize-verify\\examples\\output\\run-02.png",
+    "material_assignment": {
+      "map_path": "C:\\Users\\Lenovo\\Documents\\Codex\\2026-12-09\\github-submission-rhino-visualize-verify\\outputs\\rhino-visualize-verify\\examples\\input\\material-map-fallback.json",
+      "map_sha256": "43c1ce7bcdc73de2fa8fe5e13a9b00f37759636f10b6c2a24a2b90e3663b8912",
+      "assignments_requested": 1,
+      "objects_assigned": 1,
+      "assigned": [
+        {
+          "object": "Existing building - left",
+          "rhid": "0db0a38d-0fcf-4cf0-858c-1bc745b7e24a",
+          "material": "MAT_Fallback"
+        }
+      ],
+      "missing_targets": [],
+      "conflicts": [],
+      "fallback_material": "MAT_Fallback",
+      "fallback_assigned": 58,
+      "preserve_existing": false
+    }
+  }
+}
