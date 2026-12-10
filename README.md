@@ -4,6 +4,13 @@
 
 本仓库是期末 Agent Skill 提交版本。Skill 名称与目录名均为 `rhino-visualize-verify`。
 
+## 提交信息
+
+- Repository URL: `https://github.com/tongming1313/rhino-visualize-verify`
+- Skill name: `rhino-visualize-verify`
+- Author: 王子轩 / 1250038671
+- Final Commit ID: 以 `main` 分支最新提交为准，并同步标记为 `final-submission` 标签
+
 ## 适用任务
 
 - 从 Rhino `.3dm` 或 Blender `.blend` 生成固定机位 base PNG。

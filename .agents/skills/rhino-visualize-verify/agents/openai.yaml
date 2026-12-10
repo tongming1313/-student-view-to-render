@@ -2,4 +2,4 @@ interface:
   display_name: "Rhino Visualize & Verify"
   short_description: "Verified renders, watercolor, and line-and-wash views"
   brand_color: "#2F6F5E"
-  default_prompt: "Use $rhino-visualize-verify to verify the supplied base view, then produce one photoreal study, atmospheric-watercolor Plan/Elevation/Section/AXO, or architectural-linewatercolor view without changing geometry, annotations, or camera. If the user requests only a style, ask which view to create."
+  default_prompt: "Use $rhino-visualize-verify to verify the supplied base view, then produce one photoreal study, watercolor or line-and-wash view without changing geometry, annotations, or camera. For untextured white models, use the global 14h-enriched template by default unless the user explicitly opts out. Plan adds no background trees; other subject-only blank-background views use the conditional per-view tree counts. If the user requests only a style, ask which view to create."

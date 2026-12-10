@@ -14,13 +14,27 @@ CATEGORIES = ("vegetation", "timber", "paving", "stone", "glass", "metal", "peop
 SCENE_ADDITIONS = ("vegetation", "people", "context")
 VIEW_TYPES = ("plan", "elevation", "section", "axo", "perspective")
 ORTHOGRAPHIC_VIEWS = ("plan", "elevation", "section", "axo")
+VIEW_PEOPLE_RANGES = {
+    "plan": (3, 6),
+    "elevation": (1, 3),
+    "section": (0, 0),
+    "perspective": (3, 8),
+    "axo": (1, 2),
+}
+VIEW_BACKGROUND_TREE_RANGES = {
+    "plan": (0, 0),
+    "section": (3, 5),
+    "elevation": (5, 7),
+    "perspective": (5, 7),
+    "axo": (3, 5),
+}
 STYLE_TEMPLATES = (
     "photoreal",
     "atmospheric-watercolor-ortho",
     "architectural-linewatercolor",
 )
 ATMOSPHERE_LEVELS = ("none", "subtle", "strong")
-WHITE_MODEL_PRESETS = ("default", "14h-enriched")
+WHITE_MODEL_PRESETS = ("14h-enriched", "default")
 SCALE_ANCHORS = (
     "none",
     "scale-rod",
@@ -99,10 +113,14 @@ ENVIRONMENT_TERMS = (
     "environment",
     "background",
     "surroundings",
+    "tree",
+    "trees",
     "foreground plant",
     "context",
     "环境",
     "背景",
+    "树",
+    "树木",
     "丰富场景",
     "补环境",
     "改成这样的背景",
@@ -226,7 +244,7 @@ def build_style_prompt(
         ),
     }
     people = {
-        "plan": "if adding people, 1-3 low-presence figures",
+        "plan": "if adding people, 3-6 low-presence top-view figures",
         "elevation": "if adding people, 1-3 low-presence figures that do not block the facade",
         "section": "do not add people",
         "axo": "if adding people, 1-2 low-presence figures",
@@ -398,7 +416,7 @@ def build_prompt(
     scale_anchor_height_m: float | None,
     scale_anchor_source: str,
     scale_anchor_metric_proof: bool,
-    white_model_preset: str = "default",
+    white_model_preset: str = "14h-enriched",
 ) -> str:
     scale_clause = f"""
 
@@ -432,21 +450,22 @@ Spatial relationship lock:
         if white_model_preset == "14h-enriched":
             preset_clause = """
 
-Project preset: white-model-14h-enriched.
+Global preset: white-model-14h-enriched.
 - Default light remains summer solstice, 14:00, thin high cloud, cool soft daylight,
   gentle sun, and soft-edged shadows; never switch to golden hour unless explicitly requested.
-- The left white curved stepped landform is one continuous source surface made from
-  the visible wave terraces. Preserve every terrace count, curve, height, edge, and
-  ground contact.
-- The stepped landform is ground/landform, not a vertical boundary wall, retaining wall,
+- If the source contains a curved stepped landform made from wave terraces, preserve it
+  as one continuous source surface with every terrace count, curve, height, edge, and
+  ground contact. It is landform and ground, not a vertical boundary wall, retaining wall,
   raised fascia, enclosed side volume, or wall with a dark inner face.
-- Preserve the curved glass volume, vertical mullions, top rails, canopy, and occlusion.
-- Keep only source furniture: round pedestal tables and cylindrical stools. Do not add
-  chairs with backs, extra tables, new glass bays, or new structural masses.
+- Preserve all visible glass, mullions, rails, canopy, stairs, platforms, openings, and
+  structural elements exactly.
+- Keep only furniture existing in the source. Do not add chairs, tables, glass bays,
+  lighting fixtures, or structural masses.
 - If the source has people, preserve their count, position, scale, pose, grouping, and
-  occlusion. If it has no people, add only 2-4 restrained figures and keep the glass
-  elevation, wave terraces, entrance, and circulation readable. Place added figures in
-  the middle ground on clear ground, not as oversized foreground cutouts.
+  occlusion. If it has no people, use only the view-specific allowance supplied below
+  and keep the principal facade, entrance, stairs, water edge, and circulation readable.
+  Place added figures in the middle ground on clear ground, not as oversized foreground
+  cutouts.
 - For added people, use a same-depth visible table top (nominal 0.75 m) or cylindrical
   stool (nominal 0.45 m) only as a visual proportion anchor. A person must read as
   1.60-1.80 m, never as a giant foreground figure.
@@ -558,6 +577,75 @@ category listed under Upgraded categories.
 """ + scale_clause
 
 
+def view_people_clause(view_type: str, people_range: tuple[int, int]) -> str:
+    low, high = people_range
+    if view_type == "section" and high == 0:
+        return """
+
+People template:
+- Section views contain no people by default.
+- Use people only when the user explicitly asks for them and a confirmed section basis exists.
+"""
+    if view_type == "plan":
+        return f"""
+
+People template:
+- Add {low}-{high} low-presence people only when the source has none.
+- Use true top-view human markers derived from the supplied silhouette atlas activities;
+  do not paste side-view silhouettes directly into Plan.
+- Adults: 1.60-1.80 m; shoulder width 0.45-0.55 m; body footprint 0.25-0.35 m.
+- Scale family members individually; preserve aspect ratio and correct ground contact.
+- Keep people away from principal openings, stairs, water edges, path junctions, and labels.
+"""
+    return f"""
+
+People template:
+- Add {low}-{high} restrained people only when the source has none.
+- Use the supplied silhouette atlas only as a reference for natural activity and grouping;
+  do not copy its symbols, text, or decorative motifs.
+- Preserve uniform human proportions: adults 1.60-1.80 m and children 0.90-1.40 m.
+- Compare people only with same-depth doors, railings, stairs, storeys, modeled trees, or
+  the calibrated 1.80 m scale rod. In Perspective, scale each person for their own depth.
+- Do not stretch figures or scale a family as one bitmap. Keep people grounded and clear
+  of principal geometry and circulation.
+"""
+
+
+def background_tree_clause(view_type: str, tree_range: tuple[int, int]) -> str:
+    low, high = tree_range
+    if view_type == "plan":
+        return """
+
+Background tree policy:
+- Plan adds no new trees.
+- Preserve and style only planting footprints and tree positions already present in the Plan.
+- Do not invent tree circles, canopy symbols, or a background tree layer.
+"""
+    if view_type == "section":
+        return f"""
+
+Background tree policy:
+- This is the sole authorized exception to the general no-new-geometry rule.
+- Apply only when the original surroundings are blank and contain no site landscape or built context.
+- Add {low}-{high} trees total, entirely behind the cut plane.
+- Do not create cut trunks, roots, an invented ground profile, or trees over section poche,
+  levels, dimensions, or structural lines.
+- Use watercolor/linework treatment when the selected style is watercolor.
+"""
+    return f"""
+
+Background tree policy:
+- This is the sole authorized exception to the general no-new-geometry rule.
+- Apply only when the original surroundings are blank and contain no site landscape or built context.
+- Add {low}-{high} trees total, distributed across background, middle-ground, and outer margins.
+- Vary species and canopy size. Keep the principal facade, entrance, stairs, water edge,
+  circulation, labels, levels, and dimensions unobstructed.
+- Match each tree's apparent scale to its ground depth; mature trees use an approximately
+  18-22 m visual target. Do not create floating trunks or a dense invented forest.
+- Use the corresponding watercolor linework/canopy treatment when a watercolor template is selected.
+"""
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Create a change-mode and material-upgrade plan before image generation."
@@ -622,9 +710,14 @@ def main() -> int:
         default="auto",
     )
     parser.add_argument(
+        "--blank-background",
+        action="store_true",
+        help="Confirm that the source shows the subject surrounded only by blank or neutral space.",
+    )
+    parser.add_argument(
         "--white-model-preset",
         choices=WHITE_MODEL_PRESETS,
-        help="Optional project-specific white-model preset.",
+        help="White-model preset. Omit to use the global 14h-enriched default; choose default to opt out.",
     )
     parser.add_argument(
         "--scene-additions",
@@ -676,7 +769,7 @@ def main() -> int:
     if scale_anchor is None:
         if (
             args.source_mode == "white-model"
-            and args.white_model_preset == "14h-enriched"
+            and (args.white_model_preset or "14h-enriched") == "14h-enriched"
         ):
             scale_anchor = "table"
             scale_anchor_source = "assumed"
@@ -783,14 +876,24 @@ def main() -> int:
                 style_anchor_height,
             )
         )
+        background_tree_range = (
+            VIEW_BACKGROUND_TREE_RANGES[args.view_type]
+            if args.blank_background and args.view_type != "plan"
+            else (0, 0)
+        )
+        prompt += background_tree_clause(args.view_type, background_tree_range)
         result = {
             "schema_version": 1,
             "request": args.request,
             "source_mode": args.source_mode,
             "change_mode": "style-render",
             "upgraded_categories": [],
-            "environment_mode": "none",
-            "scene_additions": [],
+            "environment_mode": (
+                "enrich" if background_tree_range != (0, 0) else "none"
+            ),
+            "scene_additions": (
+                ["vegetation"] if background_tree_range != (0, 0) else []
+            ),
             "environment_reference": None,
             "view_type": args.view_type,
             "style_template": args.style_template,
@@ -813,10 +916,16 @@ def main() -> int:
                 style_anchor != "none"
                 and args.scale_anchor_source == "modeled-measured"
             ),
+            "blank_background": args.blank_background,
+            "background_tree_policy": "conditional-blank-background",
+            "added_background_tree_count_range": [
+                background_tree_range[0],
+                background_tree_range[1],
+            ],
             "status": "ready",
             "questions": [],
             "material_delta_required": False,
-            "environment_delta_required": False,
+            "environment_delta_required": background_tree_range != (0, 0),
             "prompt": prompt,
         }
         text = json.dumps(result, ensure_ascii=False, indent=2)
@@ -828,12 +937,34 @@ def main() -> int:
         return 0
 
     if args.source_mode == "white-model":
-        white_model_preset = args.white_model_preset or "default"
+        white_model_preset = args.white_model_preset or "14h-enriched"
+        view_type = args.view_type or "perspective"
         environment_mode = "enrich" if args.environment_mode == "auto" else args.environment_mode
         scene_additions = (
             list(args.scene_additions or SCENE_ADDITIONS)
             if environment_mode == "enrich"
             else []
+        )
+        people_range = VIEW_PEOPLE_RANGES[view_type]
+        background_tree_range = VIEW_BACKGROUND_TREE_RANGES[view_type]
+        if people_range == (0, 0):
+            scene_additions = [item for item in scene_additions if item != "people"]
+        if background_tree_range == (0, 0):
+            scene_additions = [item for item in scene_additions if item != "vegetation"]
+        prompt = build_prompt(
+            "white-model",
+            "white-model-defaults",
+            [],
+            environment_mode,
+            scene_additions,
+            args.environment_reference,
+            scale_anchor,
+            scale_anchor_height_m,
+            scale_anchor_source,
+            scale_anchor_metric_proof,
+            white_model_preset,
+        ) + view_people_clause(view_type, people_range) + background_tree_clause(
+            view_type, background_tree_range
         )
         result = {
             "schema_version": 1,
@@ -852,7 +983,7 @@ def main() -> int:
                 if environment_mode == "enrich"
                 else None
             ),
-            "view_type": args.view_type,
+            "view_type": view_type,
             "style_template": args.style_template,
             "style_references": style_references,
             "style_reference_approved": args.style_reference_approved,
@@ -873,26 +1004,17 @@ def main() -> int:
             "material_delta_required": False,
             "environment_delta_required": environment_mode == "enrich",
             "people_policy": (
-                "preserve-existing-or-add-2-4-when-none"
-                if white_model_preset == "14h-enriched"
-                else "preserve-existing-or-add-restrained-entourage"
+                f"preserve-existing-or-add-{people_range[0]}-{people_range[1]}-when-none"
             ),
-            "added_people_count_range": (
-                [2, 4] if white_model_preset == "14h-enriched" else None
-            ),
-            "prompt": build_prompt(
-                "white-model",
-                "white-model-defaults",
-                [],
-                environment_mode,
-                scene_additions,
-                args.environment_reference,
-                scale_anchor,
-                scale_anchor_height_m,
-                scale_anchor_source,
-                scale_anchor_metric_proof,
-                white_model_preset,
-            ),
+            "added_people_count_range": [people_range[0], people_range[1]],
+            "people_proportion_policy": "uniform-scale-adult-1.60-1.80-child-0.90-1.40",
+            "people_silhouette_reference": "assets/people/people-silhouettes-atlas.png",
+            "background_tree_policy": "conditional-blank-background",
+            "added_background_tree_count_range": [
+                background_tree_range[0],
+                background_tree_range[1],
+            ],
+            "prompt": prompt,
         }
     else:
         categories = list(dict.fromkeys(args.categories or detected_categories(args.request)))
@@ -904,12 +1026,22 @@ def main() -> int:
         environment_requested = contains_any(args.request, ENVIRONMENT_TERMS)
         environment_mode = args.environment_mode
         if environment_mode == "auto":
-            environment_mode = "enrich" if environment_requested else "none"
+            environment_mode = (
+                "enrich" if environment_requested or args.blank_background else "none"
+            )
         scene_additions = (
             list(args.scene_additions or SCENE_ADDITIONS)
             if environment_mode == "enrich"
             else []
         )
+        view_type = args.view_type or "perspective"
+        background_tree_range = (
+            VIEW_BACKGROUND_TREE_RANGES[view_type]
+            if environment_mode == "enrich"
+            else (0, 0)
+        )
+        if background_tree_range == (0, 0):
+            scene_additions = [item for item in scene_additions if item != "vegetation"]
 
         if mode == "auto":
             if light_only:
@@ -938,6 +1070,21 @@ def main() -> int:
             )
             return 2
         status = "needs-user-input" if needs_input else "ready"
+        prompt = None
+        if not needs_input:
+            prompt = build_prompt(
+                "existing-material",
+                mode,
+                categories,
+                environment_mode,
+                scene_additions,
+                args.environment_reference,
+                scale_anchor,
+                scale_anchor_height_m,
+                scale_anchor_source,
+                scale_anchor_metric_proof,
+                "default",
+            ) + background_tree_clause(view_type, background_tree_range)
         result = {
             "schema_version": 1,
             "request": args.request,
@@ -948,7 +1095,7 @@ def main() -> int:
             "environment_mode": "none" if needs_input else environment_mode,
             "scene_additions": [] if needs_input else scene_additions,
             "environment_reference": args.environment_reference,
-            "view_type": args.view_type,
+            "view_type": view_type,
             "style_template": args.style_template,
             "style_references": style_references,
             "style_reference_approved": args.style_reference_approved,
@@ -972,21 +1119,17 @@ def main() -> int:
             "environment_delta_required": bool(
                 not needs_input and environment_mode == "enrich"
             ),
-            "prompt": None
-            if needs_input
-            else build_prompt(
-                "existing-material",
-                mode,
-                categories,
-                environment_mode,
-                scene_additions,
-                args.environment_reference,
-                scale_anchor,
-                scale_anchor_height_m,
-                scale_anchor_source,
-                scale_anchor_metric_proof,
-                "default",
+            "blank_background": args.blank_background,
+            "background_tree_policy": (
+                "conditional-blank-background"
+                if environment_mode == "enrich"
+                else "none"
             ),
+            "added_background_tree_count_range": [
+                background_tree_range[0],
+                background_tree_range[1],
+            ],
+            "prompt": prompt,
         }
 
     text = json.dumps(result, ensure_ascii=False, indent=2)

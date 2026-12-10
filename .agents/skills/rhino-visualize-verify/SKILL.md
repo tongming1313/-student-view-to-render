@@ -12,7 +12,7 @@ Use one preservation-first workflow. A `.3dm` or `.blend` may first produce a de
 Require:
 
 1. A local source image, Rhino `.3dm`, or Blender `.blend`.
-2. The requested material, lighting, weather, planting, or people change; an untextured white model with no keywords triggers the defaults.
+2. The requested material, lighting, weather, planting, or people change; an untextured white model with no keywords triggers the global white-model default.
 3. A confirmed view and revision when several drawings or versions exist.
 4. A writable output directory.
 5. For 3D input: a callable Blender executable, the matching `底图清单.txt`, and a supported view/camera.
@@ -32,14 +32,14 @@ Classify the image before generation:
 - **White model / clay / untextured massing**: use [references/white-model-defaults.md](references/white-model-defaults.md).
 - **Existing material, texture, color-coded, or previously rendered image**: use [references/material-upgrade-existing.md](references/material-upgrade-existing.md). Do not apply the white-model fallback.
 
-For the opt-in wave-terrace project profile, selecting `--white-model-preset 14h-enriched` also requires [references/white-model-14h-enriched.md](references/white-model-14h-enriched.md). This preset is not a global default. It preserves the left continuous curved stepped landform as landform, limits furniture to source tables/stools, and allows 2-4 added people only when the source has none. Do not apply it to the Grand Stair/Canopy project or any other source whose geometry does not contain that landform.
+For every white-model source, use `--white-model-preset 14h-enriched` as the global default and read [references/white-model-14h-enriched.md](references/white-model-14h-enriched.md). It applies 14:00 cool light and restrained foreground planting/path enrichment. Follow [references/background-tree-policy.md](references/background-tree-policy.md): Plan adds no trees; blank-background Section 3-5, Elevation 5-7, Perspective 5-7, and AXO 3-5. Follow the view-specific people rules in [references/rhino-capture-people.md](references/rhino-capture-people.md): Plan 3-6, Elevation 1-3, Section none by default, Perspective 3-8, and AXO 1-2. Preserve every source-specific geometry type; the curved wave-terrace lock applies only when that landform actually exists. Users may explicitly choose `--white-model-preset default` to opt out.
 
 Write the preservation contract before generation:
 
 ```text
 Source role:
 Source mode: white-model | existing-material
-White-model preset: default | 14h-enriched | not applicable
+White-model preset: 14h-enriched (global default) | default (opt-out) | not applicable
 Change mode: lighting-only | material-upgrade | lighting+material-upgrade | white-model-defaults | style-render
 View type: plan | elevation | section | axo | perspective
 Style template: photoreal | atmospheric-watercolor-ortho | architectural-linewatercolor
@@ -115,8 +115,8 @@ Treat uncertain content as locked. Mark it `Unverifiable` when it cannot be chec
 - **Existing image**: continue with Fixed-image execution.
 - **Existing material or previously rendered image**: read [references/material-upgrade-existing.md](references/material-upgrade-existing.md); upgrade only the approved material categories while preserving existing material families.
 - **Rhino `.3dm` or Blender `.blend`**: inspect the model, select the confirmed view/camera, and render a base PNG with [scripts/model_to_base.py](scripts/model_to_base.py). The source stays immutable. The base PNG becomes the source for image generation.
-- **White-model image with no keywords**: read [references/white-model-defaults.md](references/white-model-defaults.md). White-model inputs enable `environment-enrich` by default: complete materials, 14:00 light, layered foreground planting, background tree layer, one restrained path/paving extension on visible empty ground or exterior margins, and restrained people when none exist; preserve the modeled building, slab outline/elevation, and circulation.
-- **Opt-in white-model wave-terrace preset**: only after confirming the source contains the matching curved stepped landform, add `--white-model-preset 14h-enriched` and read [references/white-model-14h-enriched.md](references/white-model-14h-enriched.md). This is project-specific and is not used for the Grand Stair/Canopy project.
+- **White-model image with no preset**: use the user's global `14h-enriched` default and read [references/white-model-14h-enriched.md](references/white-model-14h-enriched.md). It enables `environment-enrich` by default: complete materials, 14:00 light, layered foreground planting, background tree layer, one restrained path/paving extension on visible empty ground or exterior margins, and restrained people when none exist; preserve the modeled building, slab outline/elevation, and circulation.
+- **Generic white-model opt-out**: use `--white-model-preset default` only when the user asks for the general white-model treatment or the enriched default is unsuitable.
 - **Atmospheric watercolor orthographic**: use only for approved Plan, Elevation, Section, or experimental AXO bases. Preserve linework, projection, annotations, levels, and occlusion; apply style-only washes, mist, paper grain, and canopy blobs. Section requires confirmed cut basis.
 - **Architectural linewatercolor**: use for an approved Plan, Elevation, Section, AXO, or Perspective base. Apply crisp gray-green linework, restrained pale fills, mint vegetation, fine cut-edge texture, and soft ambient modeling. It is optional and does not replace the other templates.
 
@@ -164,16 +164,18 @@ The planner also injects the human-scale contract into the final generation prom
 & $py scripts/render.py --image 'input\source-view.png' --plan 'output\run-01-plan.json' --out 'output\run-01.png' --dry-run
 ```
 
-For the current white-model preset:
+For the global white-model default:
 
 ```powershell
 & $py scripts/image_edit_plan.py `
   --source-mode white-model `
-  --white-model-preset 14h-enriched `
   --request '白模默认后处理' `
   --view-type perspective `
   --output 'output\white-model-14h-plan.json'
 ```
+
+Use `--white-model-preset default` only when the user explicitly requests the generic
+white-model template instead of the global default.
 
 For a watercolor orthographic drawing:
 
@@ -230,14 +232,16 @@ Build the final prompt with [references/prompt-contract.md](references/prompt-co
 - [assets/rhino/scripts/capture_named_views.py](assets/rhino/scripts/capture_named_views.py) for guarded batch capture of explicitly requested named views after the manifest, source hash, cameras, and output dimensions are confirmed.
 - [references/spatial-relations.md](references/spatial-relations.md) for ordered landscape/interior landmarks and the missing-section gate.
 - [references/white-model-defaults.md](references/white-model-defaults.md) for untextured inputs without material or lighting keywords.
-- [references/white-model-14h-enriched.md](references/white-model-14h-enriched.md) for the opt-in 14:00 cool-light wave-terrace preset, project geometry lock, restrained fixed foreground path/planting template, and 2-4 added-people policy.
+- [references/white-model-14h-enriched.md](references/white-model-14h-enriched.md) for the global 14:00 cool-light default, conditional source-geometry lock, restrained fixed foreground path/planting template, and view-specific people policy.
 - [references/execution-evidence.md](references/execution-evidence.md) for the minimum condition/action/evidence chain and drift-correction record.
 - [references/material-assignment.md](references/material-assignment.md) for object-ID material maps, conflicts, fallback, and no-name inference.
 - [references/image-provider.md](references/image-provider.md) for provider-neutral final image generation and capability gates.
 - [references/rhino-capture-people.md](references/rhino-capture-people.md) for Rhino capture acceptance and fixed/added people rules.
+- [references/people-silhouettes-template.md](references/people-silhouettes-template.md) for the user's shared people-silhouette atlas, view-specific activity mix, and proportion checks.
 - [references/material-upgrade-existing.md](references/material-upgrade-existing.md) for differentiating white models from already-textured/rendered sources and upgrading foliage, timber, and other materials.
 - [scripts/image_edit_plan.py](scripts/image_edit_plan.py) for the executable source/change-mode decision, category defaults, and three-question ambiguity gate.
 - [references/environment-enrichment.md](references/environment-enrichment.md) for white-model default scene enrichment, reference-image role, allowed additions, and failure checks.
+- [references/background-tree-policy.md](references/background-tree-policy.md) for the Plan tree exclusion and conditional Section/Elevation/Perspective/AXO background-tree counts.
 - [references/scale-check.md](references/scale-check.md) and [scripts/scale_check.py](scripts/scale_check.py) for peer scale anchors, tree-height checks, and human-scale verdicts.
 
 ## Fixed-image execution

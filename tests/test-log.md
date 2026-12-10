@@ -6,7 +6,7 @@ Repository: `https://github.com/tongming1313/rhino-visualize-verify`
 
 Test date: 2026-12-10, Asia/Shanghai
 
-Skill version: the Skill content measured by `SKILL.md` SHA-256 `0F8D0DD40E58AF0654937139CF51A4070485F456974912819A198B46771405EF`. The initial repository commit SHA is recorded in the commit history and final submission message.
+Skill version: the Skill content measured by `SKILL.md` SHA-256 `CA7366981F74C0EC8BB9A76E4EBC98D0843EECA08E6014A1F7C0C58D9BEABB59`. The initial repository commit SHA is recorded in the commit history and final submission message.
 
 Runtime: Windows, Blender 5.3.1, bundled `rhino3dm` runtime, Pillow.
 

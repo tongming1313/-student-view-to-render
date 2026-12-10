@@ -61,6 +61,8 @@ Never obtain Plan, Elevation, Section, or AXO by asking image AI to infer a hidd
 - paper grain and subtle pigment granulation;
 - softened hand-painted line edges;
 - rounded watercolor canopy blobs on existing tree/plant footprints;
+- when the source is subject-only with blank surroundings, new background trees for
+  Section, Elevation, and AXO according to [background-tree-policy.md](background-tree-policy.md);
 - muted tonal differentiation of existing material regions.
 - transparent watercolor pigment inside every existing building footprint and roof polygon,
   using restrained warm-gray, pale stone, muted blue-gray and limited pale-violet washes;
@@ -84,7 +86,8 @@ required on architecture as well as vegetation and ground.
 
 - perspective street scenes or receding elevation edges;
 - photoreal PBR, golden-hour lighting, wet asphalt, or cinematic atmosphere;
-- invented rooms, slabs, foundations, hidden cut geometry, site areas, or trees;
+- invented rooms, slabs, foundations, hidden cut geometry, site areas, or trees except
+  the explicitly authorized blank-background trees in [background-tree-policy.md](background-tree-policy.md);
 - new or altered North arrows, scale bars, labels, dimensions, or measurement text;
 - copying the reference drawing's layout, buildings, paths, trees, annotations, or text;
 - UI panels, cursors, watermarks, logos, fake signatures, or paper mockup borders.
@@ -93,12 +96,15 @@ required on architecture as well as vegetation and ground.
 
 | View | New people |
 |---|---:|
-| Plan | 1–3 low-presence figures |
+| Plan | 3–6 top-view figures in a restrained activity mix |
 | Elevation | 1–3 figures that do not block the facade |
 | Section | none |
 | AXO | 1–2 low-presence figures |
 
 Preserve existing people exactly unless the user explicitly requests a change.
+Use [people-silhouettes-template.md](people-silhouettes-template.md) for activity
+selection and human-proportion checks. Plan figures use true top-view markers rather
+than side-view silhouettes; human absolute scale is not inferred from the Plan body.
 
 ## Generation contract
 
@@ -141,6 +147,8 @@ Record `Pass`, `Fail`, or `Unverifiable` for:
 - clean white building fills, grayscale-only architecture, or vegetation-only styling fail;
 - building boundaries, parapets, openings and shadows remain fixed despite the wash;
 - no copied reference layout, new geometry, UI, logo, watermark, or fake text;
+- Plan contains no added background trees; eligible non-Plan views follow the conditional
+  background-tree count and preserve the principal subject and Section cut;
 - AXO remains experimental until independent tests pass.
 - each requested multi-view output passes independently; the set fails if any view fails;
 - transparent, white, or empty drawing backgrounds remain paper or blank unless an

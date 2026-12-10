@@ -5,17 +5,19 @@ Use this mode only for an untextured white-model image, clay render, pink/white 
 White-model inputs enable `environment-enrich` by default unless the user explicitly asks for `lighting-only` or to keep a studio void. Environment additions follow `environment-enrichment.md`.
 
 The default result is a completed scene, not a simple recolor: resolve fallback materials,
-render the 14:00 light, add visible layered foreground planting, add a background tree
-layer, and add one restrained pedestrian path/paving extension on visible empty ground or
-an exterior margin. A thin low flush edge may frame it; a tall curb, road, raised deck,
-new slab, or second ground is forbidden.
+render the 14:00 light, add visible layered foreground planting for eligible non-Plan
+views, and add one restrained pedestrian path/paving extension on visible empty ground or
+an exterior margin. Background trees follow [background-tree-policy.md](background-tree-policy.md):
+Plan 0, Section 3–5, Elevation 5–7, Perspective 5–7, AXO 3–5. A thin low flush edge may
+frame it; a tall curb, road, raised deck, new slab, or second ground is forbidden.
 
-For sources that match the separate wave-terrace project profile, use the opt-in
-[white-model-14h-enriched.md](white-model-14h-enriched.md) preset. It adds the
-project-specific stepped-landform lock, source-furniture lock, and a 2-4 added-people
-range only when the source has no people. Do not apply that preset to the Grand
-Stair/Canopy project or another source without the matching stepped landform. Other
-white-model projects keep the defaults on this page.
+The user's global white-model default is `14h-enriched`; use
+[white-model-14h-enriched.md](white-model-14h-enriched.md) unless the user explicitly
+selects the generic `default` preset. It adds the 14:00 cool-light treatment, a fixed
+foreground path/planting composition, view-specific added-people ranges only when the
+source has no people, and conditional source-geometry locks. Apply the curved stepped-landform rule
+only when that geometry is present; preserve all other modeled geometry under the normal
+fixed-camera lock.
 
 Use a paired capture when live Rhino MCP is available. Add a temporary 1.800 m vertical scale rod on the intended ground plane in a disposable Rhino slot, capture the calibration PNG, remove the temporary rod and layer, and capture a clean PNG from exactly the same camera. The clean PNG is the generation source; the calibration PNG is measurement evidence only. Use one rod per distinct person depth or apply perspective correction. Never add an automatic rod to an existing-material source.
 

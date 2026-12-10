@@ -1,13 +1,13 @@
-# White-Model 14:00 Cool-Light Enriched Preset
+# White-Model Global Default: 14:00 Cool-Light Enriched
 
-Use this project-specific preset only when explicitly selected with:
+Use this preset as the global default for every white-model source:
 
 ```text
 --source-mode white-model --white-model-preset 14h-enriched
 ```
 
-It extends the general white-model defaults. It does not change the default preset
-for other projects.
+It extends the general white-model defaults. The user may explicitly select
+`--white-model-preset default` to opt out for a particular task.
 
 ## Visual intent
 
@@ -20,46 +20,50 @@ for other projects.
 - pale paving on the existing ground;
 - background sky and trees behind the modeled silhouette;
 - visible layered foreground planting in originally empty/backdrop or already empty margins;
-- a continuous background tree layer behind the modeled silhouette.
+- a continuous background tree layer behind the modeled silhouette on eligible non-Plan views.
 
-## Current-project geometry lock
+## Source-geometry lock
 
 ```text
-The left white curved stepped landform is one continuous source surface made from
-the visible wave terraces. It descends toward the foreground ground. Preserve its
-terrace count, curves, heights, edges, and ground contact. Never turn it into a
-vertical boundary wall, retaining wall, raised fascia, enclosed side volume, or
-wall with a dark inner face.
+Preserve every source-visible building, structure, canopy, stair, opening, platform,
+road, path, water edge, planting footprint, furniture item, and ground contact.
+If a curved stepped landform made from wave terraces is present, treat it as one
+continuous source surface: preserve its terrace count, curves, heights, edges, and
+ground contact, and never turn it into a vertical boundary wall, retaining wall,
+raised fascia, enclosed side volume, or dark-faced wall.
 ```
 
 Also preserve:
 
-- the curved glass volume, vertical mullions, and top rails;
-- the canopy and any visible structure;
-- only furniture visible in the source: round pedestal tables and cylindrical stools;
+- visible glass volumes, mullions, rails, canopy, and supporting structure;
+- only furniture already present in the source;
 - camera, crop, perspective, silhouette, and occlusion.
 
-Do not add chairs with backs, extra tables, new glass bays, or new structural masses.
+Do not add chairs, tables, lighting fixtures, glass bays, or structural masses.
 
 ## People policy
 
-- If the source contains people, preserve their count, position, scale, pose, grouping,
-  occlusion, and activity.
-- If the source contains no people, adding 2-4 restrained figures is allowed when this
-  preset is enriched.
-- The 2-4 range is an added-entourage setting, not a lock and not a requirement to place
-  more people than the view can support.
-- Place added figures in the middle ground, not as oversized figures in the immediate
-  foreground.
-- Use a same-depth visible round table top (nominal 0.75 m) or cylindrical stool
-  (nominal 0.45 m) only as a visual proportion check. Adults must read as 1.60-1.80 m.
-- People must not block the glass elevation, wave terraces, main entrance, or circulation.
+If the source contains people, preserve their count, position, scale, pose, grouping,
+occlusion, and activity. If it has no people, use the view-specific allowance in
+[rhino-capture-people.md](rhino-capture-people.md):
+
+- Plan: 3–6 top-view figures;
+- Elevation: 1–3 figures;
+- Section: none by default;
+- Perspective: 3–8 depth-correct figures;
+- AXO: 1–2 figures.
+
+The human proportions and scale checks are mandatory. Use
+[people-silhouettes-template.md](people-silhouettes-template.md) as the activity and
+silhouette reference. Do not stretch figures or paste side-view silhouettes into a plan.
 
 ## Background and ground
 
 - Replace empty black or transparent backdrop with a pale cool 14:00 sky.
-- Background trees may appear only behind the modeled silhouette and must not cover its
-  outline.
+- Follow [background-tree-policy.md](background-tree-policy.md): Plan adds no trees;
+  Section adds 3–5; Elevation and Perspective add 5–7; AXO adds 3–5.
+- Background trees may appear only in blank surroundings, behind the modeled silhouette,
+  and must not cover its outline.
 - No roads, intersections, parking areas, vehicles, a second ground, or an
   infinite ground beneath the model.
 - Use the fixed foreground template below. Keep it restrained and subordinate to the
@@ -84,19 +88,21 @@ Do not add chairs with backs, extra tables, new glass bays, or new structural ma
 ## Required prompt clause
 
 ```text
-Project preset: white-model-14h-enriched.
+Global preset: white-model-14h-enriched.
 Use 14:00 thin-cloud cool daylight and soft-edged shadows; do not switch to golden hour.
-The left white curved stepped landform is a continuous source surface formed by the
-visible wave terraces. It is landform and ground, not a vertical boundary wall, retaining
-wall, raised fascia, or enclosed side volume. Preserve every terrace count, curve, height,
-edge, and ground contact. Keep the curved glass volume, vertical mullions, top rails,
-canopy, and source furniture exactly. Keep only source round pedestal tables and cylindrical
-stools; do not add chairs with backs or extra tables.
+If the source contains a curved stepped landform formed by wave terraces, treat it as one
+continuous landform and ground surface, not a vertical boundary wall, retaining wall,
+raised fascia, or enclosed side volume. Preserve every terrace count, curve, height, edge,
+and ground contact. Preserve all source glass, mullions, rails, canopy, furniture, stairs,
+platforms, openings, and structural elements exactly. Do not add furniture or new
+structural elements.
 Replace empty backdrop only with pale cool sky and background trees behind the silhouette.
-Keep people if present; when no people exist, add only 2-4 restrained figures without
-blocking the glass elevation, terraces, entrance, or circulation. Place added figures in
-the middle ground and use a same-depth table top or stool only as a visual proportion
-anchor; do not create oversized foreground figures.
+Keep people if present; when no people exist, use only the view-specific people allowance
+and silhouette template. In Plan, use true top-view markers with correct shoulder width
+and footprint. In Elevation, Section, AXO, or Perspective, use same-depth scale anchors.
+Preserve adult, child, stroller, luggage, and umbrella proportions with uniform scaling.
+Do not stretch figures or scale a family as one bitmap; do not block the principal
+facade, entrance, terraces, water edge, stairs, or circulation.
 No roads, intersections, parking, vehicles, second ground, or infinite ground.
 Use one restrained pedestrian path about 2-3 m wide, one or two low planting beds about
 0.8-1.5 m wide, and at most a thin flush curb about 0.10 m high. Foreground plants should
@@ -110,18 +116,20 @@ continuous layer behind the silhouette.
 ## Acceptance
 
 - Default light is 14:00 cool daylight, not golden hour.
-- The left landform remains a continuous curved stepped surface with its terrace count,
-  curves, heights, and ground contact.
-- No tall left boundary wall, fascia, retaining wall, or dark vertical inner face appears.
-- Curved glass, mullions, rails, canopy, and source furniture remain fixed.
-- No chair with a back or extra table is added.
+- Every source-visible modeled element remains fixed in position, size, count, shape,
+  and occlusion.
+- If a wave-terrace landform is present, it remains a continuous curved stepped surface
+  with its terrace count, curves, heights, and ground contact.
+- Glass, mullions, rails, canopy, stairs, platforms, openings, and source furniture remain fixed.
 - Empty backdrop becomes sky only; background trees sit behind the silhouette.
 - No road, parking, vehicle, second ground, or infinite ground appears.
 - The fixed foreground template is recognizable: one 2-3 m path, one or two low
   0.8-1.5 m planting beds, and no more than a thin 0.10 m flush curb.
 - Foreground planting forms a visible layered edge; a single token shrub or completely
   bare foreground is a failure.
-- Added people are midground-scale and consistent with a same-depth 0.75 m table or
-  0.45 m stool; oversized foreground figures fail.
-- If the source has people, their relationships remain fixed; if not, only 2-4 restrained
-  figures may be added.
+- Added people respect the view-specific count and are consistent with a same-depth
+  door, railing, stair, storey, table, stool, or 1.80 m calibration rod.
+- Human silhouettes are uniformly scaled, anatomically plausible, and grounded; children
+  and family members are not scaled as a single bitmap.
+- If the source has people, their relationships remain fixed; otherwise only the
+  view-specific allowance may be added.

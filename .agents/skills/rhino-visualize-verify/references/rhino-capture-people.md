@@ -42,13 +42,44 @@ When the source has no people, add a restrained entourage according to the appro
 
 | View | Added people |
 |---|---:|
-| Plan | 1–3 low-presence figures |
+| Plan | 3–6 low-presence figures in a mix of walking, standing, conversation, commuting, family, and stroller activity |
 | Section | none |
 | Elevation | 1–3 figures that do not block the facade |
 | Perspective | 3–8 naturally active figures |
 | AXO | 1–2 low-presence figures |
 
 Use everyday clothing, mixed ages and body types, natural candid activity, and credible contact with the ground. Do not use people to hide geometry, openings, path junctions, or fixed objects.
+
+Use [people-silhouettes-template.md](people-silhouettes-template.md) and
+[../assets/people/people-silhouettes-atlas.png](../assets/people/people-silhouettes-atlas.png)
+as the shared people-reference library for Plan, Elevation, Perspective, and AXO.
+
+The reference image is predominantly side-view silhouettes. Do not paste side-view
+figures into a top-down Plan. Convert the selected activities to correctly oriented
+top-view human markers. Use the reference for pose variety, grouping, clothing volume,
+child/adult relationships, strollers, luggage, and weather-appropriate umbrellas.
+Exclude heart symbols, staged romance poses, exercise/lounging poses, the Eiffel Tower
+icon, and any text from the atlas.
+
+## Human proportion contract
+
+- Preserve each selected silhouette's original aspect ratio. Scale uniformly; never
+  stretch a person horizontally or vertically to fill space.
+- Adults are 1.60–1.80 m tall with a normal standing head-to-body proportion of roughly
+  1:7–1:8. Children are about 0.90–1.40 m with a proportionally larger head.
+- For Plan, use top-view symbols with adult shoulder width about 0.45–0.55 m and body
+  footprint about 0.25–0.35 m. Do not infer standing height from the Plan symbol.
+- For Elevation, Section when people are explicitly allowed, AXO, or Perspective, use a
+  same-depth door, railing, stair, storey, modeled tree, or 1.80 m calibration rod.
+- In Perspective, scale every person independently according to ground-plane depth;
+  never reuse one pixel height across near and far figures without perspective correction.
+- Scale family groups person by person. Children, strollers, luggage, and umbrellas must
+  use their own real-world dimensions rather than scaling the group as one bitmap.
+- Use strollers about 0.55–0.70 m wide, hand luggage about 0.35–0.55 m wide, and umbrellas
+  only in an explicitly rainy/wet scene. These are visual targets, not surveyed dimensions.
+- Reject floating feet, impossible occlusion, oversized foreground people, child-adult
+  inversions, non-uniform stretching, or people crossing the main facade, entrance,
+  stairs, path junctions, water edge, or key annotations.
 
 ## Scale anchors
 
@@ -77,4 +108,11 @@ those relationships or rearranging the activity. If the source has no people, ad
 restrained, natural everyday users appropriate to the view, with credible scale,
 ground contact, clothing, and occlusion; do not place them over key openings,
 structures, paths, or fixed objects.
+
+Use the people silhouette library only as a reference for natural activities and
+grouping. In Plan, convert those activities into true top-view human markers rather
+than pasting side-view silhouettes. Preserve human proportions with uniform scaling:
+adults 1.60-1.80 m, children 0.90-1.40 m, plan shoulder width 0.45-0.55 m and body
+footprint 0.25-0.35 m. In Perspective, scale each person for their own ground depth.
+Exclude decorative icons, hearts, romantic staging, exercise or lounging poses, and text.
 ```

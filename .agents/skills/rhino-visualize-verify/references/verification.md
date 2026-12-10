@@ -191,9 +191,21 @@ Run this section only when two or more views were explicitly requested:
 - No reference-image buildings, canopy structures, furniture, logos, or text are copied into the scene.
 - `lighting-only` contains no scene additions.
 
+### Conditional background trees
+
+- Plan adds no background trees; only existing planted areas and tree footprints remain.
+- A non-Plan view receives new trees only when the original surroundings are blank and no
+  existing site landscape or built context is present.
+- Section adds 3–5 background trees behind the cut only; no cut trunk, root, or invented
+  ground profile may appear.
+- Elevation and Perspective add 5–7 trees; AXO adds 3–5.
+- Watercolor versions use the count of the underlying view and do not add another batch.
+- The total count, depth layering, 18–22 m visual scale, ground contact, and absence of
+  subject/annotation occlusion pass verification.
+
 ### White-model preset `14h-enriched`
 
-Apply these checks only when `white_model_preset: 14h-enriched`:
+Apply these checks by default when `white_model_preset: 14h-enriched`:
 
 - left continuous white curved stepped landform keeps every source wave-terrace curve,
   count, height, and ground contact;
@@ -202,8 +214,9 @@ Apply these checks only when `white_model_preset: 14h-enriched`:
 - curved glass, vertical mullions, top rails, canopy, and occlusion remain fixed;
 - furniture contains only source round pedestal tables and cylindrical stools; no chair
   with a back or extra table appears;
-- source people remain fixed; if none exist, only 2-4 restrained figures are added and
-  they do not block the glass elevation, terraces, entrance, or circulation;
+- source people remain fixed; if none exist, the view-specific allowance is followed:
+  Plan 3-6 top-view figures, Elevation 1-3, Section none by default, Perspective 3-8,
+  and AXO 1-2; figures do not block the principal facade, terraces, entrance, or circulation;
 - empty backdrop becomes sky only, with background trees behind the modeled silhouette;
 - no road, intersection, parking, vehicle, second ground, or infinite ground appears;
 - the fixed foreground template uses one roughly 2-3 m pedestrian path and one or two

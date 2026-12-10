@@ -57,6 +57,11 @@ Use the project region:
 
 If the region is missing, default to temperate and disclose the assumption. Preserve existing tree-trunk positions, planting-area boundaries, density, and canopy openings.
 
+Plan never receives new background trees. For subject-only Section, Elevation,
+Perspective, and AXO inputs with blank surroundings, use the conditional tree counts in
+[background-tree-policy.md](background-tree-policy.md): Section 3–5, Elevation 5–7,
+Perspective 5–7, AXO 3–5. Use the same count for watercolor versions of that view.
+
 ### People
 
 If the source already contains people, preserve their count, position, approximate pose, scale, occlusion, grouping, and activity. Do not add, remove, move, or rearrange them unless the user explicitly requests it.
@@ -65,13 +70,18 @@ When the source has no people, these ranges may be used as restrained entourage:
 
 | View | Default range | Behavior |
 |---|---:|---|
-| Plan | 1–3 | Low-presence activity |
+| Plan | 3–6 | Top-view activity mix; walking, standing, family, stroller, and commuting |
 | Section | 0 | No people |
 | Elevation | 1–3 | Low-presence; do not block the facade |
 | Perspective | 3–8 | Walking, talking, resting, or passing naturally |
 | AXO | 1–2 | Low-presence activity |
 
 Default to everyday casual contemporary clothing, natural candid poses, mixed ages and body types, and no fashion pose.
+
+Use [people-silhouettes-template.md](people-silhouettes-template.md) as the shared
+activity/silhouette reference. Preserve each figure's aspect ratio and scale adults,
+children, strollers, luggage, and umbrellas individually. Do not paste side-view
+silhouettes directly into a Plan.
 
 When the user explicitly requests changes to existing people, preserve the locked relationships and allow only the requested appearance or activity change.
 

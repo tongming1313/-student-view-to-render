@@ -8,10 +8,18 @@ Use environment enrichment to turn a white-model or empty-backdrop source into a
 - Existing-material or already-rendered image: disabled by default; enable only when the user explicitly asks.
 - Explicit `lighting-only`: environment enrichment is disabled.
 - User asks to retain the studio void: set environment mode to `none`.
+- Subject-only image with blank surroundings: follow [background-tree-policy.md](background-tree-policy.md).
+
+Plan never receives additional background trees. Only existing planting footprints are
+retained and styled. Section, Elevation, Perspective, and AXO may receive the conditional
+tree counts in the linked policy when the visible surroundings are blank.
 
 ## Allowed additions
 
-- background and foreground mature trees about 18–22 m high (nominal 20 m), shrubs, ornamental grasses, and low planting;
+- on eligible non-Plan views with blank surroundings, 5–7 background trees for
+  Elevation/Perspective, 3–5 for Section/AXO, following
+  [background-tree-policy.md](background-tree-policy.md);
+- shrubs, ornamental grasses, and low planting only where enrichment rules permit;
 - a layered foreground planting edge and, when appropriate, lawn or low planting continuity;
 - one restrained pedestrian path or paving extension on visible empty ground or an exterior
   margin, with an optional thin low flush edge;
@@ -65,7 +73,9 @@ or architecture attached to the model.
 
 - Environment additions are visible when enrichment was enabled; an unchanged empty backdrop is a failure.
 - The default foreground is not left bare: a visible layered planting edge is present.
-- Background trees form a coherent layer behind the silhouette without covering it.
+- Plan adds no new background trees.
+- On eligible Section, Elevation, Perspective, and AXO views, background trees follow the
+  view-specific counts and form a coherent layer without covering the subject.
 - Any path is restrained and subordinate; it is not a road, tall curb, raised deck, or second ground.
 - Added foreground composition does not cover the model's main facade, entrances, steps, or circulation.
 - Building silhouette, openings, glass, steps, platform, slab outline, and thickness are unchanged.

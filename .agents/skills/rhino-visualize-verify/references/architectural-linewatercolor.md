@@ -30,6 +30,8 @@ Use one coherent illustration style:
 - pale gray, beige, cream, and mint paving zones;
 - fine stone stipple or section hatching only on already visible ground/cut faces;
 - small linear people, vehicles, lamps, railings, and other existing entourage;
+- in subject-only images with blank surroundings, background trees according to
+  [background-tree-policy.md](background-tree-policy.md);
 - soft ambient modeling controlled by the `atmosphere` parameter.
 
 Do not introduce realistic glass, strong reflections, PBR materials, golden-hour light,
@@ -126,7 +128,8 @@ same or a different approved style template per view.
 - vegetation is pale mint and linear, not a dark photoreal canopy;
 - cut-edge stipple/hatching exists only where the source shows a cut face;
 - soft ambient modeling is present when requested, without long shadows or reflections;
-- no invented windows, floors, trees, roads, vehicles, people, labels, or context;
+- no invented windows, floors, roads, vehicles, labels, or context; background trees are
+  allowed only by [background-tree-policy.md](background-tree-policy.md);
 - no copied layout or content from the style reference;
 - `none`, `subtle`, and `strong` atmosphere visibly match their definitions;
 - existing people and vehicles remain fixed unless explicitly changed.
